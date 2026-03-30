@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parklands Dental Care · Implant Intake</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1B3A6B;--teal:#1A7A8A;--teal-lt:#E1F5EE;--gold:#C9A84C;--bg:#F7F8FA;--card:#fff;--text:#1a1a1a;--muted:#6b7280;--border:#e5e7eb;--red:#dc2626;--r:12px;--rs:8px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:4rem}
+header{background:var(--navy);padding:1.25rem 2rem;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'DM Serif Display',serif;color:#fff;font-size:1.2rem}.logo span{color:var(--gold)}
+.logo-sub{font-size:.7rem;color:rgba(255,255,255,.45);margin-top:2px;letter-spacing:.06em;text-transform:uppercase}
+.prog-wrap{background:var(--navy);padding:.25rem 2rem 1.1rem}
+.prog-track{height:3px;background:rgba(255,255,255,.15);border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;background:var(--gold);border-radius:2px;transition:width .4s ease}
+.prog-labels{display:flex;justify-content:space-between;margin-top:7px}
+.pl{font-size:.62rem;letter-spacing:.05em;text-transform:uppercase;color:rgba(255,255,255,.3);cursor:pointer;transition:color .2s}
+.pl.active{color:var(--gold)}.pl.done{color:rgba(255,255,255,.55)}
+.container{max-width:660px;margin:2rem auto;padding:0 1.25rem}
+.step{display:none}.step.active{display:block;animation:fu .3s ease}
+@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+h1{font-family:'DM Serif Display',serif;font-size:1.55rem;color:var(--navy);margin-bottom:.2rem}
+.sub{font-size:.83rem;color:var(--muted);margin-bottom:1.6rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1.4rem;margin-bottom:.9rem}
+.clabel{font-size:.62rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:.9rem;padding-bottom:.5rem;border-bottom:1px solid var(--teal-lt)}
+.field{margin-bottom:1rem}.field:last-child{margin-bottom:0}
+.field label{display:block;font-size:.78rem;font-weight:500;color:var(--navy);margin-bottom:5px}
+.field label .opt{font-weight:300;color:var(--muted);font-size:.73rem}
+.field input,.field textarea,.field select{width:100%;padding:9px 13px;font-size:.875rem;font-family:'DM Sans',sans-serif;border:1px solid var(--border);border-radius:var(--rs);background:#fff;color:var(--text);transition:border-color .2s;-webkit-appearance:none}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(26,122,138,.1)}
+.field textarea{resize:vertical;min-height:70px;line-height:1.6}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+@media(max-width:480px){.two{grid-template-columns:1fr}}
+.togs{display:flex;gap:6px;flex-wrap:wrap}
+.tog{padding:6px 15px;font-size:.8rem;font-family:'DM Sans',sans-serif;border:1px solid var(--border);border-radius:99px;background:#fff;color:var(--muted);cursor:pointer;transition:all .15s}
+.tog:hover{border-color:var(--teal);color:var(--teal)}.tog.on{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:500}
+.fee-row{display:grid;grid-template-columns:1fr 100px;gap:9px;align-items:end;margin-bottom:9px}
+.fee-row:last-of-type{margin-bottom:0}.ri{text-align:right;font-variant-numeric:tabular-nums}
+.total{display:flex;justify-content:space-between;align-items:center;background:var(--navy);color:#fff;padding:11px 15px;border-radius:var(--rs);margin-top:.9rem}
+.total .tl{font-size:.78rem;opacity:.65}.total .ta{font-size:1.15rem;font-weight:500;color:var(--gold)}
+/* voice */
+.voice-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem;margin-bottom:.9rem;text-align:center}
+.mic{width:76px;height:76px;border-radius:50%;background:var(--navy);border:none;display:flex;align-items:center;justify-content:center;margin:0 auto .9rem;cursor:pointer;transition:all .2s}
+.mic:hover{background:#152e57;transform:scale(1.04)}.mic svg{width:30px;height:30px;fill:#fff}
+.mic.rec{background:var(--red);animation:rip 1.4s infinite}
+@keyframes rip{0%{box-shadow:0 0 0 0 rgba(220,38,38,.35)}70%{box-shadow:0 0 0 18px rgba(220,38,38,0)}100%{box-shadow:0 0 0 0 rgba(220,38,38,0)}}
+.vstatus{font-size:.82rem;color:var(--muted);margin-bottom:.9rem;transition:color .2s}.vstatus.live{color:var(--red);font-weight:500}
+.hint-pill{display:inline-block;background:var(--teal-lt);color:var(--teal);font-size:.7rem;padding:3px 11px;border-radius:99px;margin-bottom:.6rem;font-weight:500}
+.hint{font-size:.8rem;color:var(--muted);line-height:1.65;text-align:left;background:var(--bg);border-radius:var(--rs);padding:9px 13px;margin-bottom:.9rem}
+.hint strong{color:var(--text);font-weight:500}
+.transcript{width:100%;min-height:90px;padding:11px 13px;font-size:.875rem;font-family:'DM Sans',sans-serif;border:1px solid var(--border);border-radius:var(--rs);background:var(--bg);color:var(--text);resize:vertical;line-height:1.6;text-align:left;transition:border-color .2s}
+.transcript:focus{outline:none;border-color:var(--teal)}
+.btn-clear{padding:5px 13px;font-size:.75rem;border-radius:99px;border:1px solid var(--border);background:#fff;color:var(--muted);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s;margin-top:7px}
+.btn-clear:hover{border-color:var(--red);color:var(--red)}
+.no-sup{background:#fef3cd;border:1px solid #fbbf24;border-radius:var(--rs);padding:9px 13px;font-size:.8rem;color:#92400e;margin-bottom:.9rem;display:none}
+/* nav */
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:1.4rem}
+.btn{padding:9px 22px;font-size:.85rem;font-weight:500;font-family:'DM Sans',sans-serif;border-radius:99px;cursor:pointer;transition:all .15s;border:1px solid var(--border);background:#fff;color:var(--text)}
+.btn:hover{background:var(--bg)}.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}.btn.primary:hover{background:#152e57}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}.btn.ghost:hover{color:var(--text);background:var(--bg)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+/* summary */
+.srow{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:.83rem;gap:.9rem}
+.srow:last-child{border-bottom:none}.sk{color:var(--muted);flex-shrink:0}.sv{color:var(--text);font-weight:500;text-align:right}
+.stitle{font-size:.62rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin:1.1rem 0 .5rem}
+.stitle:first-child{margin-top:0}
+/* submit btn */
+.submit-btn{width:100%;padding:13px;font-size:.93rem;font-weight:500;font-family:'DM Sans',sans-serif;border-radius:var(--r);cursor:pointer;background:var(--navy);color:#fff;border:none;margin-top:.5rem;transition:background .2s}
+.submit-btn:hover{background:#152e57}.submit-btn:disabled{opacity:.5;cursor:not-allowed}
+/* loading overlay */
+.overlay{display:none;position:fixed;inset:0;background:rgba(27,58,107,.85);z-index:100;align-items:center;justify-content:center;flex-direction:column;gap:1rem}
+.overlay.show{display:flex}
+.spinner{width:44px;height:44px;border:3px solid rgba(255,255,255,.2);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.overlay p{color:#fff;font-size:.9rem;opacity:.8}
+/* success */
+.success{display:none;text-align:center;padding:3rem 1rem}
+.sicon{width:62px;height:62px;background:var(--teal-lt);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.1rem}
+.sicon svg{width:26px;height:26px;stroke:var(--teal);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+/* error banner */
+.err{background:#fef2f2;border:1px solid #fecaca;border-radius:var(--rs);padding:9px 13px;font-size:.82rem;color:#991b1b;margin-bottom:.9rem;display:none}
+footer{text-align:center;font-size:.7rem;color:var(--muted);margin-top:2.5rem;letter-spacing:.03em}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="logo">Parklands <span>Dental</span> Care</div>
+    <div class="logo-sub">Implant Patient Intake</div>
+  </div>
+</header>
+
+<div class="prog-wrap">
+  <div class="prog-track"><div class="prog-fill" id="pf" style="width:20%"></div></div>
+  <div class="prog-labels">
+    <span class="pl active" id="pl0">Dictate</span>
+    <span class="pl" id="pl1">Patient</span>
+    <span class="pl" id="pl2">Clinical</span>
+    <span class="pl" id="pl3">Fees</span>
+    <span class="pl" id="pl4">Review</span>
+  </div>
+</div>
+
+<div class="container">
+  <div class="err" id="err-banner"></div>
+
+  <!-- S0: Dictate -->
+  <div class="step active" id="s0">
+    <h1>Dictate or type</h1>
+    <p class="sub">Say everything in one go and we'll parse it. Or skip to fill in manually.</p>
+    <div class="voice-card">
+      <div class="no-sup" id="no-sup">Voice not supported in this browser — type below, or switch to Chrome/Safari.</div>
+      <button class="mic" id="mic-btn" onclick="toggleMic()" aria-label="Toggle microphone">
+        <svg viewBox="0 0 24 24"><path d="M12 1a4 4 0 0 1 4 4v6a4 4 0 0 1-8 0V5a4 4 0 0 1 4-4zm6.364 9a.636.636 0 0 1 .636.636A7 7 0 0 1 12.636 17.6V20h2.273a.636.636 0 0 1 0 1.273H9.09a.636.636 0 0 1 0-1.273h2.273v-2.4A7 7 0 0 1 5 10.636.636.636 0 0 1 6.273 10.636a5.727 5.727 0 0 0 11.454 0 .636.636 0 0 1 .637-.636z"/></svg>
+      </button>
+      <div class="vstatus" id="vstatus">Tap the mic to start dictating</div>
+      <div class="hint-pill">Example</div>
+      <div class="hint"><strong>"John Smith, 15 March 1972, 42 High Street Leeds LS1 4AB.</strong> UR6, immediate implant, bone graft, sinus risk, alternative was denture. NAD, no meds, non-smoker, non-diabetic, non-bruxist. Phase 1 extraction and implant 1900, phase 2 impressions 200, phase 3 crown 1000. Three month hygiene."</div>
+      <textarea class="transcript" id="transcript" placeholder="Dictation appears here — or type directly..."></textarea>
+      <br><button class="btn-clear" onclick="clearT()">Clear</button>
+    </div>
+    <div class="nav">
+      <button class="btn ghost" onclick="goTo(1)">Skip — fill manually</button>
+      <button class="btn primary" onclick="parseAndGo()">Parse &amp; continue →</button>
+    </div>
+  </div>
+
+  <!-- S1: Patient -->
+  <div class="step" id="s1">
+    <h1>Patient details</h1>
+    <p class="sub">Confirm or correct — auto-filled if you dictated.</p>
+    <div class="card">
+      <div class="clabel">Demographics</div>
+      <div class="two">
+        <div class="field"><label>Full name</label><input type="text" id="f-name" placeholder="e.g. John Smith"></div>
+        <div class="field"><label>Date of birth</label><input type="text" id="f-dob" placeholder="dd.mm.yyyy"></div>
+      </div>
+      <div class="field"><label>Address</label><input type="text" id="f-addr" placeholder="Full address including postcode"></div>
+      <div class="two">
+        <div class="field"><label>Letter date</label><input type="text" id="f-date" placeholder="dd.mm.yyyy"></div>
+      </div>
+    </div>
+    <div class="nav">
+      <button class="btn ghost" onclick="goTo(0)">← Back</button>
+      <button class="btn primary" onclick="goTo(2)">Next →</button>
+    </div>
+  </div>
+
+  <!-- S2: Clinical -->
+  <div class="step" id="s2">
+    <h1>Clinical details</h1>
+    <p class="sub">Implant specifics and medical history.</p>
+    <div class="card">
+      <div class="clabel">Implant</div>
+      <div class="two">
+        <div class="field"><label>Site(s)</label><input type="text" id="f-site" placeholder="e.g. UR6, LL5"></div>
+        <div class="field"><label>Procedure</label>
+          <div class="togs" id="t-proc">
+            <button class="tog on" onclick="tog('t-proc',this,'Immediate post-extraction')">Immediate</button>
+            <button class="tog" onclick="tog('t-proc',this,'Delayed')">Delayed</button>
+            <button class="tog" onclick="tog('t-proc',this,'Staged')">Staged</button>
+          </div>
+        </div>
+      </div>
+      <div class="two">
+        <div class="field"><label>Bone graft?</label>
+          <div class="togs" id="t-graft">
+            <button class="tog on" onclick="tog('t-graft',this,'Yes')">Yes</button>
+            <button class="tog" onclick="tog('t-graft',this,'No')">No</button>
+          </div>
+        </div>
+        <div class="field"><label>Sinus proximity risk?</label>
+          <div class="togs" id="t-sinus">
+            <button class="tog on" onclick="tog('t-sinus',this,'Yes')">Yes</button>
+            <button class="tog" onclick="tog('t-sinus',this,'No')">No</button>
+          </div>
+        </div>
+      </div>
+      <div class="field"><label>Alternatives discussed</label><input type="text" id="f-alt" value="Removable denture"></div>
+    </div>
+    <div class="card">
+      <div class="clabel">Medical history</div>
+      <div class="two">
+        <div class="field"><label>Medical history</label><input type="text" id="f-med" value="NAD" placeholder="or list conditions"></div>
+        <div class="field"><label>Medications</label><input type="text" id="f-meds" value="None" placeholder="or list"></div>
+      </div>
+      <div class="two">
+        <div class="field"><label>Smoker?</label>
+          <div class="togs" id="t-smk">
+            <button class="tog on" onclick="tog('t-smk',this,'No')">No</button>
+            <button class="tog" onclick="tog('t-smk',this,'Yes')">Yes</button>
+            <button class="tog" onclick="tog('t-smk',this,'Ex-smoker')">Ex</button>
+          </div>
+        </div>
+        <div class="field"><label>Diabetic?</label>
+          <div class="togs" id="t-diab">
+            <button class="tog on" onclick="tog('t-diab',this,'No')">No</button>
+            <button class="tog" onclick="tog('t-diab',this,'Yes')">Yes</button>
+          </div>
+        </div>
+      </div>
+      <div class="two">
+        <div class="field"><label>Bruxist / grinder?</label>
+          <div class="togs" id="t-brux">
+            <button class="tog on" onclick="tog('t-brux',this,'No')">No</button>
+            <button class="tog" onclick="tog('t-brux',this,'Yes')">Yes</button>
+            <button class="tog" onclick="tog('t-brux',this,'Suspected')">Suspected</button>
+          </div>
+        </div>
+        <div class="field"><label>Animal products OK?</label>
+          <div class="togs" id="t-animal">
+            <button class="tog on" onclick="tog('t-animal',this,'Yes')">Yes</button>
+            <button class="tog" onclick="tog('t-animal',this,'No')">No</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="nav">
+      <button class="btn ghost" onclick="goTo(1)">← Back</button>
+      <button class="btn primary" onclick="goTo(3)">Next →</button>
+    </div>
+  </div>
+
+  <!-- S3: Fees -->
+  <div class="step" id="s3">
+    <h1>Fees &amp; payment</h1>
+    <p class="sub">Treatment phases and costs.</p>
+    <div class="card">
+      <div class="clabel">Treatment phases</div>
+      <div class="fee-row"><div class="field"><label>Phase 1</label><input type="text" id="f-p1d" value="Extraction + immediate implant + bone graft + custom healing abutment"></div><div class="field"><label>£</label><input type="text" id="f-p1f" class="ri" value="1900" oninput="calc()"></div></div>
+      <div class="fee-row"><div class="field"><label>Phase 2</label><input type="text" id="f-p2d" value="Implant impressions"></div><div class="field"><label>£</label><input type="text" id="f-p2f" class="ri" value="200" oninput="calc()"></div></div>
+      <div class="fee-row"><div class="field"><label>Phase 3</label><input type="text" id="f-p3d" value="Fit implant crown"></div><div class="field"><label>£</label><input type="text" id="f-p3f" class="ri" value="1000" oninput="calc()"></div></div>
+      <div class="fee-row"><div class="field"><label>Phase 4 <span class="opt">(optional)</span></label><input type="text" id="f-p4d" placeholder="leave blank if N/A"></div><div class="field"><label>£</label><input type="text" id="f-p4f" class="ri" placeholder="—" oninput="calc()"></div></div>
+      <div class="total"><span class="tl">Total treatment cost</span><span class="ta" id="tot">£3,100</span></div>
+    </div>
+    <div class="card">
+      <div class="clabel">Hygiene &amp; payment</div>
+      <div class="two">
+        <div class="field"><label>Hygiene recall</label>
+          <div class="togs" id="t-hyg">
+            <button class="tog on" onclick="tog('t-hyg',this,'3')">3m</button>
+            <button class="tog" onclick="tog('t-hyg',this,'4')">4m</button>
+            <button class="tog" onclick="tog('t-hyg',this,'6')">6m</button>
+            <button class="tog" onclick="tog('t-hyg',this,'9')">9m</button>
+            <button class="tog" onclick="tog('t-hyg',this,'12')">12m</button>
+          </div>
+        </div>
+        <div class="field"><label>Payment plan?</label>
+          <div class="togs" id="t-pay">
+            <button class="tog on" onclick="tog('t-pay',this,'No')">No</button>
+            <button class="tog" onclick="tog('t-pay',this,'Yes')">Yes</button>
+          </div>
+        </div>
+      </div>
+      <div class="field"><label>Deposit paid <span class="opt">(optional)</span></label><input type="text" id="f-dep" placeholder="£ or leave blank" style="max-width:180px"></div>
+    </div>
+    <div class="nav">
+      <button class="btn ghost" onclick="goTo(2)">← Back</button>
+      <button class="btn primary" onclick="goTo(4)">Review →</button>
+    </div>
+  </div>
+
+  <!-- S4: Review -->
+  <div class="step" id="s4">
+    <h1>Review &amp; submit</h1>
+    <p class="sub">Check everything, then hit submit — the letter downloads instantly and lands in your inbox.</p>
+    <div class="card" id="sum-card"></div>
+    <button class="submit-btn" id="submit-btn" onclick="submit()">Generate &amp; send letter →</button>
+    <div class="nav" style="margin-top:.75rem">
+      <button class="btn ghost" onclick="goTo(3)">← Back</button><span></span>
+    </div>
+  </div>
+
+  <!-- Success -->
+  <div class="success" id="success">
+    <div class="sicon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+    <h2 style="font-family:'DM Serif Display',serif;font-size:1.45rem;color:var(--navy);margin-bottom:.4rem">Done</h2>
+    <p style="color:var(--muted);font-size:.85rem;max-width:300px;margin:0 auto 1.75rem">Letter downloaded and emailed to drjsdaesthetics@gmail.com</p>
+    <button class="btn primary" onclick="reset()">New patient →</button>
+  </div>
+</div>
+
+<!-- Loading overlay -->
+<div class="overlay" id="overlay">
+  <div class="spinner"></div>
+  <p>Generating letter...</p>
+</div>
+
+<footer>Parklands Dental Care &nbsp;·&nbsp; Dr Jagdeep S Deogan BDS MFDS MSc Rest Aest Dent PgDip Perio</footer>
+
+<script>
+var cur=0;
+var tv={proc:'Immediate post-extraction',graft:'Yes',sinus:'Yes',smk:'No',diab:'No',brux:'No',animal:'Yes',hyg:'3',pay:'No'};
+var recog=null,recording=false,finalText='';
+var pcts=[20,40,60,80,100];
+
+function goTo(n){
+  document.getElementById('s'+cur).classList.remove('active');
+  document.getElementById('pl'+cur).classList.remove('active');
+  document.getElementById('pl'+cur).classList.add('done');
+  cur=n;
+  document.getElementById('s'+cur).classList.add('active');
+  for(var i=0;i<5;i++){
+    var el=document.getElementById('pl'+i);
+    el.classList.remove('active','done');
+    if(i<cur)el.classList.add('done');
+  }
+  document.getElementById('pl'+cur).classList.add('active');
+  document.getElementById('pf').style.width=pcts[cur]+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(n===4)buildSummary();
+}
+
+function tog(id,btn,val){
+  document.querySelectorAll('#'+id+' .tog').forEach(function(b){b.classList.remove('on');});
+  btn.classList.add('on');
+  tv[id.replace('t-','')]=val;
+}
+
+function setTog(id,val){
+  tv[id.replace('t-','')]=val;
+  document.querySelectorAll('#'+id+' .tog').forEach(function(b){
+    var match=b.textContent.trim()===val||
+      (val==='Immediate post-extraction'&&b.textContent.trim()==='Immediate')||
+      (val==='Ex-smoker'&&b.textContent.trim()==='Ex');
+    b.classList.toggle('on',match);
+  });
+}
+
+function g(id){var el=document.getElementById(id);return el?el.value.trim():'';}
+
+function calc(){
+  var t=0;['f-p1f','f-p2f','f-p3f','f-p4f'].forEach(function(id){t+=parseFloat(g(id))||0;});
+  document.getElementById('tot').textContent='£'+Math.round(t).toLocaleString('en-GB');
+}
+
+function sr(k,v){
+  if(!v)return'';
+  return'<div class="srow"><span class="sk">'+k+'</span><span class="sv">'+v+'</span></div>';
+}
+
+function buildSummary(){
+  var h='<div class="stitle">Patient</div>'+sr('Name',g('f-name'))+sr('DOB',g('f-dob'))+sr('Address',g('f-addr'))+sr('Date',g('f-date'));
+  h+='<div class="stitle">Clinical</div>'+sr('Site',g('f-site'))+sr('Procedure',tv.proc)+sr('Bone graft',tv.graft)+sr('Sinus risk',tv.sinus)+sr('Alternatives',g('f-alt'))+sr('Medical Hx',g('f-med'))+sr('Medications',g('f-meds'))+sr('Smoker',tv.smk)+sr('Diabetic',tv.diab)+sr('Bruxist',tv.brux)+sr('Animal products',tv.animal);
+  h+='<div class="stitle">Fees</div>';
+  if(g('f-p1d'))h+=sr('Phase 1',g('f-p1d')+' — £'+g('f-p1f'));
+  if(g('f-p2d'))h+=sr('Phase 2',g('f-p2d')+' — £'+g('f-p2f'));
+  if(g('f-p3d'))h+=sr('Phase 3',g('f-p3d')+' — £'+g('f-p3f'));
+  if(g('f-p4d'))h+=sr('Phase 4',g('f-p4d')+' — £'+g('f-p4f'));
+  h+=sr('Total',document.getElementById('tot').textContent)+sr('Hygiene',tv.hyg+' months')+sr('Payment plan',tv.pay);
+  if(g('f-dep'))h+=sr('Deposit','£'+g('f-dep'));
+  document.getElementById('sum-card').innerHTML=h;
+}
+
+function showErr(msg){
+  var el=document.getElementById('err-banner');
+  el.textContent=msg;el.style.display='block';
+  setTimeout(function(){el.style.display='none';},6000);
+}
+
+async function submit(){
+  var btn=document.getElementById('submit-btn');
+  btn.disabled=true;
+  document.getElementById('overlay').classList.add('show');
+
+  var payload={
+    letterDate:g('f-date'),patientName:g('f-name'),dob:g('f-dob'),address:g('f-addr'),
+    implantSite:g('f-site'),implantType:tv.proc,boneGraft:tv.graft,sinusRisk:tv.sinus,alternatives:g('f-alt'),
+    medHistory:g('f-med'),medications:g('f-meds'),smoker:tv.smk,diabetic:tv.diab,bruxist:tv.brux,animalOk:tv.animal,
+    ph1Desc:g('f-p1d'),ph1Fee:g('f-p1f'),ph2Desc:g('f-p2d'),ph2Fee:g('f-p2f'),
+    ph3Desc:g('f-p3d'),ph3Fee:g('f-p3f'),ph4Desc:g('f-p4d'),ph4Fee:g('f-p4f'),
+    hygieneInt:tv.hyg,paymentPlan:tv.pay,deposit:g('f-dep')
+  };
+
+  try{
+    var res=await fetch('/api/generate',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(payload)
+    });
+
+    if(!res.ok){var e=await res.json();throw new Error(e.error||'Server error');}
+
+    var blob=await res.blob();
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');
+    a.href=url;
+    a.download='Implant_Letter_'+(payload.patientName||'Patient').replace(/\s+/g,'_')+'.docx';
+    document.body.appendChild(a);a.click();a.remove();
+    URL.revokeObjectURL(url);
+
+    document.getElementById('overlay').classList.remove('show');
+    document.getElementById('s4').classList.remove('active');
+    document.getElementById('success').style.display='block';
+
+  }catch(err){
+    document.getElementById('overlay').classList.remove('show');
+    btn.disabled=false;
+    showErr('Error: '+err.message+'. Check your API key is set in Vercel environment variables.');
+  }
+}
+
+function reset(){
+  document.getElementById('success').style.display='none';
+  document.getElementById('submit-btn').disabled=false;
+  finalText='';document.getElementById('transcript').value='';
+  cur=0;
+  document.getElementById('s0').classList.add('active');
+  document.getElementById('pf').style.width='20%';
+  for(var i=0;i<5;i++){var el=document.getElementById('pl'+i);el.classList.remove('active','done');if(i===0)el.classList.add('active');}
+}
+
+function clearT(){finalText='';document.getElementById('transcript').value='';stopRec();}
+
+/* ── Voice ── */
+function initRecog(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){document.getElementById('no-sup').style.display='block';return false;}
+  recog=new SR();recog.continuous=true;recog.interimResults=true;recog.lang='en-GB';
+  recog.onresult=function(e){
+    var interim='';
+    for(var i=e.resultIndex;i<e.results.length;i++){
+      if(e.results[i].isFinal)finalText+=e.results[i][0].transcript+' ';
+      else interim+=e.results[i][0].transcript;
+    }
+    document.getElementById('transcript').value=finalText+interim;
+  };
+  recog.onerror=function(e){
+    document.getElementById('vstatus').textContent=e.error==='not-allowed'?'Mic access denied — check browser permissions':'Error — try again';
+    document.getElementById('vstatus').classList.remove('live');stopRec();
+  };
+  recog.onend=function(){if(recording)recog.start();};
+  return true;
+}
+
+function toggleMic(){if(!recog&&!initRecog())return;recording?stopRec():startRec();}
+function startRec(){recording=true;recog.start();document.getElementById('mic-btn').classList.add('rec');document.getElementById('vstatus').textContent='Listening — tap again to stop';document.getElementById('vstatus').classList.add('live');}
+function stopRec(){recording=false;if(recog)recog.stop();document.getElementById('mic-btn').classList.remove('rec');document.getElementById('vstatus').textContent='Tap the mic to start dictating';document.getElementById('vstatus').classList.remove('live');}
+
+/* ── Parse ── */
+function parseAndGo(){
+  var text=document.getElementById('transcript').value.trim();
+  if(!text){goTo(1);return;}
+  var t=text;
+  var nm=t.match(/^([A-Z][a-z]+\s+[A-Z][a-z]+)/);
+  if(nm)document.getElementById('f-name').value=nm[1].trim();
+  var dm=t.match(/(\d{1,2}(?:st|nd|rd|th)?\s+(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{4})/i);
+  if(dm){var d=new Date(dm[1]);if(!isNaN(d))document.getElementById('f-dob').value=('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+d.getFullYear();}
+  var am=t.match(/\d+\s+[A-Za-z][^,.]+(?:Street|Road|Avenue|Lane|Drive|Close|Way|Place|Court|Crescent|Terrace|Gardens|Grove|Hill|Park|Square|View)[^,.]*(?:,\s*[A-Za-z\s]+)?(?:,\s*[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2})?/i);
+  if(am)document.getElementById('f-addr').value=am[0].trim();
+  var sm=t.match(/\b(U[LR]\d|L[LR]\d)\b/g);
+  if(sm)document.getElementById('f-site').value=sm.join(', ');
+  if(/immediate/i.test(t))setTog('t-proc','Immediate post-extraction');
+  else if(/delayed/i.test(t))setTog('t-proc','Delayed');
+  else if(/staged/i.test(t))setTog('t-proc','Staged');
+  if(/no\s+(?:bone\s+)?graft/i.test(t))setTog('t-graft','No');
+  else if(/graft/i.test(t))setTog('t-graft','Yes');
+  if(/no\s+sinus/i.test(t))setTog('t-sinus','No');
+  else if(/sinus/i.test(t))setTog('t-sinus','Yes');
+  if(/NAD|no\s+(?:medical\s+)?history/i.test(t))document.getElementById('f-med').value='NAD';
+  if(/no\s+meds?/i.test(t))document.getElementById('f-meds').value='None';
+  if(/non.smoker|non\s+smoker|doesn't\s+smoke/i.test(t))setTog('t-smk','No');
+  else if(/ex.smoker/i.test(t))setTog('t-smk','Ex-smoker');
+  else if(/\bsmoker\b/i.test(t))setTog('t-smk','Yes');
+  if(/non.diabetic|not\s+diabetic/i.test(t))setTog('t-diab','No');
+  else if(/diabetic/i.test(t))setTog('t-diab','Yes');
+  if(/non.bruxist|not\s+a\s+bruxist/i.test(t))setTog('t-brux','No');
+  else if(/suspected\s+brux/i.test(t))setTog('t-brux','Suspected');
+  else if(/bruxist|grinder|grinding/i.test(t))setTog('t-brux','Yes');
+  var pms=[...t.matchAll(/phase\s*(\d)[^£\d]*(?:£\s*)?(\d{3,5})/gi)];
+  pms.forEach(function(m){var el=document.getElementById('f-p'+m[1]+'f');if(el)el.value=m[2];});
+  if(pms.length===0){var fn=t.match(/\b(\d{3,5})\b/g);if(fn)['f-p1f','f-p2f','f-p3f'].forEach(function(id,i){if(fn[i])document.getElementById(id).value=fn[i];});}
+  var hm=t.match(/(\d+)[- ]month\s+(?:hygiene|recall)/i)||t.match(/(three|four|six|nine|twelve)[- ]month/i);
+  if(hm){var hmap={three:'3',four:'4',six:'6',nine:'9',twelve:'12'};setTog('t-hyg',hmap[(hm[1]||'').toLowerCase()]||hm[1]);}
+  if(!document.getElementById('f-date').value){var now=new Date();document.getElementById('f-date').value=('0'+now.getDate()).slice(-2)+'.'+('0'+(now.getMonth()+1)).slice(-2)+'.'+now.getFullYear();}
+  calc();goTo(1);
+}
+
+calc();
+</script>
+</body>
+</html>

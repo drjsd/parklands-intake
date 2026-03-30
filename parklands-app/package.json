@@ -1,0 +1,12 @@
+{
+  "name": "parklands-implant-intake",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "dependencies": {
+    "docx": "^9.5.3",
+    "resend": "^3.2.0"
+  }
+}
